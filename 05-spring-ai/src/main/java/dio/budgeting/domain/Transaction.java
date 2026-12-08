@@ -12,9 +12,22 @@ public class Transaction {
     private Category category;
 
     public Transaction(String description, long amount, Category category) {
+        validar(description, amount, category);
         this.id = new TransactionId();
         this.description = description;
         this.amount = amount;
         this.category = category;
+    }
+
+    private static void validar(String description, long amount, Category category) {
+        if (description == null || description.isBlank()) {
+            throw new IllegalArgumentException("A descrição da transação é obrigatória");
+        }
+        if (amount <= 0) {
+            throw new IllegalArgumentException("O valor da transação deve ser maior que zero");
+        }
+        if (category == null) {
+            throw new IllegalArgumentException("A categoria da transação é obrigatória");
+        }
     }
 }
